@@ -1,6 +1,7 @@
 package com.example.android_zad2;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,6 +16,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         list = (ListView) findViewById(R.id.lista);
+        ZarzadcaBazy zb = new ZarzadcaBazy(this);
+        zb.dodajKontakt(new Kontakt("Jan","Kowalski", "22 505 555 555"));
+        zb.dodajKontakt(new Kontakt("Jan","Nowak", "42 545 666 554"));
+        zb.dodajKontakt(new Kontakt("Tomasz","Iksinski", "112"));
+
+        for(Kontakt k:zb.dajWszystkie()) {
+            Log.d("DB", k.getNr()+" "+k.getImie()+" "+k.getNazwisko()+
+                    " "+k.getTelefon());
+        }
+
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
