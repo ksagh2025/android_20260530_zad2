@@ -52,6 +52,15 @@ public class ZarzadcaBazy extends SQLiteOpenHelper {
     }
 
 
+    public void aktualizujKontaktSQL(Kontakt kontakt){
+        SQLiteDatabase db = getWritableDatabase();
+        db.execSQL("UPDATE TELEFONY " +
+                "SET IMIE=" + kontakt.getImie()+
+                ", NAZWISKO =" + kontakt.getNazwisko()+
+                ", TELEFON =" + kontakt.getTelefon()+
+                "WHERE NR ="+kontakt.getNr());
+    }
+
     public void aktualizujKontakt(Kontakt kontakt){
         SQLiteDatabase db = getWritableDatabase();
         ContentValues wartosci = new ContentValues();
@@ -61,6 +70,7 @@ public class ZarzadcaBazy extends SQLiteOpenHelper {
         String args[]={String.valueOf(kontakt.getNr())};
         db.update("telefony", wartosci, "nr=?", args);
     }
+
 
     public List<Kontakt> dajWszystkie(){
         List<Kontakt> kontakty = new LinkedList<Kontakt>();

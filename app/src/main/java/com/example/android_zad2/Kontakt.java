@@ -24,7 +24,7 @@ public class Kontakt {
 
     @NonNull
     public String toString(){
-        return imie + " " + nazwisko + " " + telefon;
+        return nr + "  " + imie + " " + nazwisko + " " + telefon;
     }
 
     public Long getNr() {
